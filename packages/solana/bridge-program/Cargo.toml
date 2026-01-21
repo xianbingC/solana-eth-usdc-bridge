@@ -1,0 +1,29 @@
+[package]
+name = "bridge_program"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "bridge_program"
+
+[features]
+default = ["no-entrypoint"]
+no-entrypoint = []
+
+[dependencies]
+# Anchor 依赖
+anchor-lang = { version = "0.29.0", features = ["init-if-needed"] }
+anchor-spl = { version = "0.29.0", features = ["token", "associated-token-account"] }
+
+# Solana 依赖
+solana-program = "1.18.12"
+spl-token = { version = "4.0.0", features = ["no-entrypoint"] }
+
+# Wormhole 依赖
+wormhole-anchor-sdk = { git = "https://github.com/wormhole-foundation/wormhole", rev = "v0.10.2", features = ["solana"] }
+wormhole-sdk = { git = "https://github.com/wormhole-foundation/wormhole", rev = "v0.10.2", features = ["solana"] }
+
+# 工具库
+thiserror = "1.0"
+bytemuck = "1.14"

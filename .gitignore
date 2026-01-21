@@ -1,0 +1,55 @@
+# ================= 通用忽略 =================
+# 依赖目录（核心：不上传第三方依赖）
+node_modules/
+**/node_modules/
+packages/ethereum/bridge-contracts/lib/
+
+# 编译/构建产物
+dist/
+build/
+packages/solana/bridge-program/target/
+packages/ethereum/bridge-contracts/out/
+packages/ethereum/bridge-contracts/cache/
+**/*.so
+**/*.bin
+
+# 环境文件（敏感信息）
+.env
+.env.local
+.env.*.local
+.env.production
+
+# ================= 工具链忽略 =================
+# Anchor
+.anchor/
+anchor-deploy.log
+
+# Foundry
+forge-artifacts/
+foundry.toml.bkp
+
+# Cargo
+Cargo.lock.bkp
+*.rs.bk
+.rustup/
+.cargo/
+
+# ================= 通用忽略 =================
+# IDE 配置
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+*.swp
+*.swo
+
+# 日志/临时文件
+logs/
+*.log
+tmp/
+temp/
+
+# Git 临时文件
+.gitattributes
+.gitignore.bkp
